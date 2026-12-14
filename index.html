@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>あなたは向いてる？オンライン秘書適性診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ 1. 表紙 ============ -->
+  <section id="screen-cover" class="screen" data-screen="cover">
+    <div class="cover-bg-decor" aria-hidden="true">
+      <div class="cover-bg-circle cover-bg-circle--top"></div>
+      <div class="cover-bg-circle cover-bg-circle--bottom"></div>
+    </div>
+
+    <div class="cover-content">
+      <div class="cover-header">
+        <p class="cover-english">ONLINE ASSISTANT</p>
+        <div class="cover-wave" aria-hidden="true">
+          <svg viewBox="0 0 300 16" preserveAspectRatio="none">
+            <path d="M0,8 Q15,0 30,8 T60,8 T90,8 T120,8 T150,8 T180,8 T210,8 T240,8 T270,8 T300,8"
+                  fill="none" stroke="#EAB1C0" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="cover-catch">5つの質問で分かる♪</p>
+
+      <h1 class="cover-title">
+        <span class="cover-title-sub">あなたは向いてる？</span>
+        <span class="cover-title-main cover-title-main--pink">オンライン秘書</span>
+        <span class="cover-title-main cover-title-main--blue">適性診断</span>
+      </h1>
+
+      <div class="cover-illustration">
+        <img id="cover-image" src="" alt="" />
+      </div>
+
+      <p class="cover-description">
+        5つのやさしい質問から、これまでのお仕事の<br />
+        経験を生かせる<br />
+        「オンライン秘書の強みタイプ」を<br />
+        診断します。<br />
+        今の強み、向いている業務はもちろん<br />
+        将来目指せるキャリア<br />
+        今日からできる最初の一歩まで分かります。
+      </p>
+
+      <button type="button" class="btn btn-primary btn-start" id="btn-start">
+        診断を始める♪
+      </button>
+      <p class="cover-note">全5問・無料診断</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. 診断開始時の案内 ============ -->
+  <section id="screen-intro" class="screen is-hidden" data-screen="intro">
+    <div class="page-inner">
+      <div class="card card-intro">
+        <div class="intro-illustration">
+          <img id="intro-image" src="" alt="" />
+        </div>
+        <p class="intro-text">
+          ありがとうございます♪<br />
+          この診断では、これまでのお仕事の経験や日常の中で身につけてきた、オンライン秘書のお仕事に生かせる「あなたらしい強み」を見つけます。<br />
+          質問は全部で5問。正解・不正解はありません。<br />
+          迷ったときは、今の自分にいちばん近いものを選べば大丈夫です。<br />
+          では、一緒に見つけていきましょう✨
+        </p>
+        <button type="button" class="btn btn-primary btn-compact" id="btn-to-question">質問へ進む</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3〜7. 質問画面（動的に描画） ============ -->
+  <section id="screen-question" class="screen is-hidden" data-screen="question">
+    <div class="page-inner">
+      <div class="progress-wrap">
+        <p class="progress-label" id="question-counter">QUESTION 01 / 05</p>
+        <div class="progress-bar">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="card card-question">
+        <div class="question-text-block" id="question-text-block">
+          <p class="question-intro" id="question-intro"></p>
+          <h2 class="question-heading" id="question-heading"></h2>
+          <p class="question-body" id="question-body"></p>
+        </div>
+
+        <div class="options" id="question-options" role="radiogroup"></div>
+
+        <div class="note-bubble">
+          <div class="note-bubble-illustration">
+            <img id="question-image" src="" alt="" />
+          </div>
+          <p class="note-bubble-text" id="question-note"></p>
+        </div>
+
+        <div class="question-nav">
+          <button type="button" class="btn btn-secondary btn-compact" id="btn-prev">戻る</button>
+          <button type="button" class="btn btn-primary btn-compact" id="btn-next" disabled>次の質問へ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. 診断結果 ============ -->
+  <section id="screen-result" class="screen is-hidden" data-screen="result">
+    <div class="page-inner">
+      <!-- 結果冒頭 -->
+      <div class="result-block result-intro">
+        <p class="result-intro-text" id="result-intro-text"></p>
+      </div>
+
+      <!-- ① 今の強みタイプ -->
+      <div class="card result-card" id="result-type-section">
+        <div class="result-card-header">
+          <span class="result-card-number">01</span>
+          <h3 class="result-card-title result-card-title--blue" id="result-type-heading"></h3>
+        </div>
+        <div class="type-card type-card--main" id="result-main-type-card">
+          <p class="type-card-label" id="result-main-type-label"></p>
+          <p class="type-card-tie-message" id="result-tie-message"></p>
+          <div class="type-card-name" id="result-main-type-name"></div>
+          <div class="type-card-desc" id="result-main-type-desc"></div>
+        </div>
+        <div class="type-card type-card--sub" id="result-sub-type-card">
+          <p class="type-card-label" id="result-sub-type-label"></p>
+          <p class="type-card-name" id="result-sub-type-name"></p>
+          <p class="type-card-desc" id="result-sub-type-desc"></p>
+        </div>
+      </div>
+
+      <!-- ② あなたの強み -->
+      <div class="card result-card" id="result-strength-section">
+        <div class="result-card-header">
+          <span class="result-card-number">02</span>
+          <h3 class="result-card-title" id="result-strength-heading"></h3>
+        </div>
+        <div class="result-card-body-with-image">
+          <div class="result-card-illustration">
+            <img id="result-strength-image" src="" alt="" />
+          </div>
+          <div class="result-card-text" id="result-strength-paragraphs"></div>
+        </div>
+        <p class="emphasis-box" id="result-strength-emphasis"></p>
+      </div>
+
+      <!-- ③ 注意したいポイント -->
+      <div class="card result-card result-card--caution" id="result-caution-section">
+        <div class="result-card-header">
+          <span class="result-card-number">03</span>
+          <h3 class="result-card-title" id="result-caution-heading"></h3>
+        </div>
+        <div class="result-card-body-with-image">
+          <div class="result-card-illustration">
+            <img id="result-caution-image" src="" alt="" />
+          </div>
+          <div class="result-card-text" id="result-caution-paragraphs"></div>
+        </div>
+      </div>
+
+      <!-- ④ 向いているオンライン秘書業務3つ -->
+      <div class="card result-card" id="result-work-section">
+        <div class="result-card-header">
+          <span class="result-card-number">04</span>
+          <h3 class="result-card-title" id="result-work-heading"></h3>
+        </div>
+        <div class="result-card-illustration result-card-illustration--work" id="result-work-illustration-wrap">
+          <img id="result-work-image" src="" alt="" />
+        </div>
+        <div class="work-items" id="result-work-items"></div>
+      </div>
+
+      <!-- ⑤ 未来のキャリアヒント -->
+      <div class="card result-card" id="result-career-section">
+        <div class="result-card-header">
+          <span class="result-card-number">05</span>
+          <h3 class="result-card-title" id="result-career-heading"></h3>
+        </div>
+        <div class="career-flow" id="result-career-flow"></div>
+        <div class="result-card-text" id="result-career-paragraphs"></div>
+      </div>
+
+      <!-- ⑥ 今日からできる最初の一歩 -->
+      <div class="card result-card" id="result-firststep-section">
+        <div class="result-card-header">
+          <span class="result-card-number">06</span>
+          <h3 class="result-card-title" id="result-firststep-heading"></h3>
+        </div>
+        <p class="result-lead-text" id="result-firststep-lead"></p>
+
+        <div id="result-firststep-items"></div>
+
+        <div class="result-card-body-with-image">
+          <div class="result-card-illustration">
+            <img id="result-firststep-image" src="" alt="" />
+          </div>
+          <div class="result-card-text">
+            <p class="challenge-note" id="result-challenge-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑦ 最後のメッセージ -->
+      <div class="card letter-card" id="result-message-section">
+        <div class="letter-illustration">
+          <img id="result-message-image" src="" alt="" />
+        </div>
+        <div class="letter-text" id="result-message-paragraphs"></div>
+        <button type="button" class="btn btn-secondary btn-retry" id="btn-retry">もう一度診断する</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/images.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/scoring-config.js"></script>
+<script src="js/content-strengths.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/career.js"></script>
+<script src="js/line-rewards.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/diagnosis.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

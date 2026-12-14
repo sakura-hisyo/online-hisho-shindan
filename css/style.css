@@ -1,0 +1,1078 @@
+/* =========================================================
+   オンライン秘書適性診断 - style.css
+   デザインコンセプト：大人かわいい／優しい／親しみやすい／
+   温かみがある／清潔感がある／女性らしい／安心感がある
+   ========================================================= */
+
+:root {
+  --pink-main: #F59EAE;
+  --pink-title: #D7758C;
+  --blue-main: #78AFE3;
+  --blue-text: #548DBF;
+  --white: #FFFFFF;
+  --bg-pink-pale: #FCE8EB;
+  --bg-circle-pink: #F9D8E1;
+  --wave-pink: #EAB1C0;
+  --blue-pale: #E5F3F5;
+  --text-base: #505050;
+  --btn-text: #56333D;
+
+  --font-jp: "Zen Maru Gothic", "Noto Sans JP", "Hiragino Maru Gothic ProN",
+    "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  --font-en: "Noto Serif JP", "Times New Roman", serif;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-full: 999px;
+  --shadow-soft: 0 4px 16px rgba(215, 117, 140, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-jp);
+  color: var(--text-base);
+  background-color: var(--white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: var(--font-jp);
+  cursor: pointer;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+.screen {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh; /* スマホのアドレスバー等を考慮した実際に見える高さ */
+  overflow-y: auto; /* 内容が収まらない極端に小さい画面では縦スクロールを許可するためのフォールバック */
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.page-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+}
+
+/* ---------- 共通：カード ---------- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 22px 20px;
+}
+
+/* ---------- 共通：ボタン ---------- */
+.btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 16px 20px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+  min-height: 56px;
+}
+
+.btn-primary {
+  background-color: var(--pink-main);
+  color: var(--btn-text);
+  box-shadow: 0 6px 16px rgba(245, 158, 174, 0.35);
+}
+
+.btn-primary:disabled {
+  background-color: #F4C7CE;
+  color: #B98E95;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-primary:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: var(--white);
+  color: var(--pink-title);
+  border: 2px solid var(--pink-main);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* 1画面に収める必要がある画面（案内・質問）のボタンをコンパクトにする */
+.btn-compact {
+  padding: clamp(10px, 2vh, 16px) 18px;
+  min-height: clamp(44px, 6.5vh, 56px);
+  font-size: clamp(0.84rem, 2.1vh, 1rem);
+}
+
+/* =========================================================
+   1. 表紙
+   ========================================================= */
+#screen-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--bg-pink-pale) 0%, var(--white) 45%, var(--bg-pink-pale) 100%);
+}
+
+.cover-bg-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden; /* 丸い装飾がスクロール範囲(scrollHeight)に影響しないようにする */
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cover-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--bg-circle-pink);
+  opacity: 0.6;
+}
+
+.cover-bg-circle--top {
+  width: 220px;
+  height: 220px;
+  top: -70px;
+  left: -80px;
+}
+
+.cover-bg-circle--bottom {
+  width: 260px;
+  height: 260px;
+  bottom: -100px;
+  right: -90px;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1.1vh, 10px);
+  padding: clamp(10px, 2.5vh, 28px) 20px;
+  text-align: center;
+}
+
+.cover-header {
+  margin: 0;
+}
+
+.cover-english {
+  font-family: var(--font-en);
+  color: var(--pink-title);
+  letter-spacing: 0.22em;
+  font-size: clamp(0.8rem, 2.6vh, 1.1rem);
+  font-weight: 600;
+  margin: 0;
+  padding-left: 0.22em; /* letter-spacingの右余白を視覚的に相殺 */
+}
+
+.cover-wave {
+  width: clamp(110px, 30vw, 160px);
+  margin: clamp(3px, 0.8vh, 8px) auto 0;
+}
+
+.cover-catch {
+  display: inline-block;
+  background-color: var(--bg-pink-pale);
+  color: var(--pink-title);
+  font-size: clamp(0.7rem, 2.1vh, 0.85rem);
+  font-weight: 700;
+  padding: clamp(3px, 0.8vh, 6px) clamp(12px, 4vw, 18px);
+  border-radius: var(--radius-full);
+  margin: 0;
+}
+
+.cover-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1px, 0.3vh, 4px);
+}
+
+.cover-title-sub {
+  font-size: clamp(0.92rem, 2.8vh, 1.2rem);
+  font-weight: 700;
+  color: var(--text-base);
+}
+
+.cover-title-main {
+  font-size: clamp(1.25rem, 3.8vh, 1.8rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cover-title-main--pink {
+  color: var(--pink-title);
+}
+
+.cover-title-main--blue {
+  color: var(--blue-text);
+  font-size: clamp(1.55rem, 4.8vh, 2.3rem);
+}
+
+.cover-illustration {
+  margin: 0 auto;
+  line-height: 0;
+}
+
+.cover-illustration img {
+  max-height: clamp(64px, 15vh, 150px);
+  width: auto;
+  max-width: 55vw;
+  margin: 0 auto;
+}
+
+.cover-description {
+  font-size: clamp(0.72rem, 2vh, 0.92rem);
+  line-height: 1.5;
+  margin: 0;
+  text-align: center;
+}
+
+.btn-start {
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(10px, 2.2vh, 16px) 20px;
+  min-height: clamp(44px, 7vh, 56px);
+  font-size: clamp(0.9rem, 2.4vh, 1.05rem);
+}
+
+.cover-note {
+  margin: 0;
+  font-size: clamp(0.68rem, 1.9vh, 0.8rem);
+  color: var(--pink-title);
+}
+
+/* =========================================================
+   2. 診断開始時の案内
+   ========================================================= */
+#screen-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--bg-pink-pale);
+}
+
+#screen-intro .page-inner {
+  width: 100%;
+  padding: clamp(8px, 2vh, 20px) 18px;
+}
+
+.card-intro {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.8vh, 16px);
+  padding: clamp(16px, 3.2vh, 26px) clamp(16px, 5vw, 24px);
+}
+
+.intro-illustration {
+  margin: 0 auto;
+  line-height: 0;
+}
+
+.intro-illustration img {
+  max-height: clamp(70px, 15vh, 150px);
+  width: auto;
+  max-width: 42vw;
+  margin: 0 auto;
+}
+
+.intro-text {
+  font-size: clamp(0.8rem, 2.1vh, 0.95rem);
+  line-height: 1.55;
+  margin: 0;
+  text-align: left;
+}
+
+/* =========================================================
+   3〜7. 質問画面
+   ========================================================= */
+#screen-question {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--white);
+}
+
+#screen-question .page-inner {
+  width: 100%;
+  padding: clamp(6px, 1.6vh, 18px) 12px;
+}
+
+.progress-wrap {
+  margin-bottom: clamp(4px, 1vh, 10px);
+}
+
+.progress-label {
+  font-family: var(--font-en);
+  font-size: clamp(0.72rem, 1.8vh, 0.85rem);
+  color: var(--blue-text);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin: 0 0 clamp(4px, 0.9vh, 8px);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--blue-pale);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--blue-main);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.card-question {
+  text-align: left;
+  padding: clamp(10px, 2vh, 18px) clamp(10px, 3vw, 16px);
+}
+
+.question-intro {
+  font-size: clamp(0.74rem, 1.8vh, 0.88rem);
+  color: var(--pink-title);
+  margin: 0 0 clamp(3px, 0.7vh, 8px);
+}
+
+.question-intro:empty {
+  display: none;
+  margin: 0;
+}
+
+.question-heading {
+  font-size: clamp(1.05rem, 2.5vh, 1.3rem);
+  color: var(--pink-title);
+  margin: 0 0 clamp(4px, 0.8vh, 8px);
+  font-weight: 700;
+}
+
+.question-body {
+  font-size: clamp(0.82rem, 1.9vh, 1rem);
+  line-height: 1.45;
+  margin: 0 0 clamp(6px, 1vh, 12px);
+  font-weight: 500;
+  text-align: left;
+}
+
+/* スマートフォン幅での質問文・選択肢の改行指定（2026-12-05のご指示）。
+   600px以上（パソコン表示）では改行を無効化し、画面幅に合わせた自然な折り返しに戻す。 */
+@media (min-width: 600px) {
+  br.sp-break {
+    display: none;
+  }
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 0.9vh, 8px);
+  margin-bottom: clamp(6px, 1vh, 12px);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background-color: var(--white);
+  border: 2px solid var(--blue-pale);
+  border-radius: var(--radius-md);
+  padding: clamp(6px, 1.1vh, 10px) clamp(8px, 2.5vw, 12px);
+  font-size: clamp(0.78rem, 1.75vh, 0.9rem);
+  line-height: 1.35;
+  color: var(--text-base);
+}
+
+.option-letter {
+  flex: none;
+  width: clamp(22px, 5vw, 28px);
+  height: clamp(22px, 5vw, 28px);
+  border-radius: 50%;
+  background-color: var(--blue-pale);
+  color: var(--blue-text);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.75rem, 1.7vh, 0.88rem);
+}
+
+.option-text {
+  flex: 1;
+}
+
+.option.is-selected {
+  background-color: var(--bg-pink-pale);
+  border-color: var(--pink-main);
+}
+
+.option.is-selected .option-letter {
+  background-color: var(--pink-main);
+  color: var(--btn-text);
+}
+
+.option.is-selected::after {
+  content: "✓";
+  flex: none;
+  color: var(--pink-title);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.note-bubble {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--blue-pale);
+  border-radius: var(--radius-md);
+  padding: clamp(5px, 1vh, 10px) clamp(6px, 2vw, 12px);
+  margin-bottom: clamp(6px, 1vh, 12px);
+}
+
+/* 正方形の箱に揃え、画像ごとの縦横比の違い（Q3の親子イラストが横長など）を
+   object-fit:containで吸収することで、見た目の大きさ（高さ）を5問で統一する。 */
+.note-bubble-illustration {
+  flex: none;
+  width: clamp(48px, 13vw, 72px);
+  height: clamp(48px, 13vw, 72px);
+  line-height: 0;
+}
+
+.note-bubble-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.note-bubble-text {
+  margin: 0;
+  font-size: clamp(0.7rem, 1.6vh, 0.8rem);
+  line-height: 1.45;
+  color: var(--text-base);
+}
+
+.question-nav {
+  display: flex;
+  flex-direction: row;
+  gap: clamp(8px, 1.5vh, 12px);
+}
+
+.question-nav .btn {
+  padding-left: 8px;
+  padding-right: 8px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* 左側（戻る）30：右側（次の質問へ／診断結果を見る）70の比率（gapを除いた横幅）。
+   第1問は「戻る」ボタンが非表示（visibility:hidden）になるが、左側の
+   余白として幅30%分は保持したまま、右側のボタンを常に右に配置する。 */
+#btn-prev {
+  flex: 3;
+}
+
+#btn-next {
+  flex: 7;
+  color: var(--white);
+}
+
+#btn-next:disabled {
+  color: var(--white);
+}
+
+/* =========================================================
+   8. 診断結果
+   ========================================================= */
+#screen-result {
+  background-color: var(--bg-pink-pale);
+}
+
+.sample-badge {
+  display: inline-block;
+  background-color: var(--white);
+  color: var(--blue-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--blue-main);
+  margin: 0 0 8px;
+}
+
+.result-block.result-intro {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.result-intro-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.result-intro-first-line {
+  display: block;
+  margin-bottom: 0.45em; /* 1行目と2行目の間だけ少し余白を設ける */
+}
+
+.result-card {
+  margin-bottom: 16px;
+}
+
+.type-card {
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+}
+
+.type-card--main {
+  background-color: var(--bg-pink-pale);
+  border: 2px solid var(--pink-main);
+  margin-bottom: 12px;
+}
+
+.type-card--sub {
+  background-color: var(--blue-pale);
+  border: 2px solid var(--blue-main);
+}
+
+.type-card-label {
+  /* 2026-12-06のご指示により、非表示を取り消し、ピンク背景・白文字のカプセル型
+     ラベルに変更。横幅は文字量に合わせたコンパクトな表示にするためinline-blockとし、
+     親要素（.type-cardのtext-align:center）で中央揃えにする。 */
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 5px 18px;
+  background-color: var(--pink-main);
+  color: var(--white);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* 2026-12-09の追加指示により、「メインタイプ」等のラベルを表示しない仕様になったため、
+   テキストが空の場合はカプセル型の枠・余白ごと非表示にする（不要な枠・余白を残さない）。 */
+.type-card-label:empty {
+  display: none;
+  margin: 0;
+}
+
+.type-card-name {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+/* 2026-12-06のご指示により追加。現在の強みタイプが2〜3タイプで1位同点の場合のみ、
+   「ミックスタイプ」の直下に表示する同点メッセージ。新しい枠・吹き出しは追加せず、
+   既存のtype-card--mainの枠内にテキストのみ中央揃えで表示する。 */
+.type-card-tie-message {
+  /* 2026-12-06のご指示により、ラベル（カプセル型）の下・タイプ名の上に適度な余白を
+     設ける。文字サイズ・フォント・グレーの文字色は維持（変更なし）。 */
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-base);
+  opacity: 0.75;
+  text-align: center;
+}
+
+.type-card-tie-message:empty {
+  display: none;
+  margin: 0;
+}
+
+.type-card--main .type-card-name {
+  font-size: 1.5rem;
+  color: var(--pink-title);
+}
+
+/* ミックスタイプ（2タイプ以上の同点）：「タイプ名→その説明文→×→次のタイプ名→…」の順に
+   並べ、名前ごとに対応する説明文をセットで表示する（2026-12-05の追加指示による変更）。 */
+.type-card-name-desc-mix {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.type-card--main .type-card-name-desc-mix .mix-type-name {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--pink-title);
+}
+
+.mix-type-desc {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-base);
+  text-align: center;
+}
+
+.type-name-sep {
+  display: block;
+  font-size: 1rem;
+  opacity: 0.6;
+  margin: 2px 0;
+}
+
+/* ×の前後（名前+説明文のセットの間）には、名前と説明文の間隔より広い余白を設ける */
+.type-card-name-desc-mix .type-name-sep {
+  margin: 14px 0;
+}
+
+/* 1行に収める必要がある文字（単独タイプ名・ミックスのタイプ名各行・未来のキャリア
+   タイプ名）に共通で使う。文字数に応じてJSが自動で文字サイズを縮小する。 */
+.fit-one-line {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.type-card--sub .type-card-name {
+  font-size: 1.15rem;
+  color: var(--blue-text);
+}
+
+.type-card-desc {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ミックスタイプの場合、説明文はタイプごとに段落を分けて表示する（「／」区切りを廃止） */
+.type-card-desc p {
+  margin: 0 0 8px;
+}
+
+.type-card-desc p:last-child {
+  margin-bottom: 0;
+}
+
+.result-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.result-card-number {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--pink-main);
+  color: var(--btn-text);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-card-title {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--pink-title);
+  font-weight: 700;
+}
+
+.result-card-body-with-image {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-card-illustration {
+  flex: none;
+  width: 84px;
+  margin: 0 auto;
+  line-height: 0;
+}
+
+.result-card-illustration--work {
+  width: 90px;
+  margin-bottom: 10px;
+}
+
+.result-card-text p {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.result-card-text p:last-child {
+  margin-bottom: 0;
+}
+
+.emphasis-box {
+  margin: 12px 0 0;
+  background-color: var(--bg-pink-pale);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  font-weight: 700;
+  color: var(--pink-title);
+  font-size: 0.95rem;
+}
+
+.result-card--caution .result-card-title {
+  color: var(--blue-text);
+}
+
+.result-card-title--blue {
+  color: var(--blue-text);
+}
+
+/* 向いている業務カード */
+.work-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.work-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background-color: var(--blue-pale);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.work-item-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.work-item-number {
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  color: var(--blue-text);
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+
+.work-item-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--text-base);
+  font-size: 1rem;
+}
+
+.work-item-text {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* キャリアヒントの図解 */
+.career-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.career-flow-box {
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.career-flow-box--current {
+  background-color: var(--blue-pale);
+  border: 2px solid var(--blue-main);
+}
+
+.career-flow-box--future {
+  background-color: var(--bg-pink-pale);
+  border: 2px solid var(--pink-main);
+}
+
+.career-flow-label {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  opacity: 0.75;
+  font-weight: 700;
+}
+
+.career-flow-type {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* 「今のあなた」がミックスタイプの場合：タイプ名ごとに改行し、「×」を独立した
+   行で中央に配置する（01の表示と同じルール）。未来のキャリアタイプ名は
+   引き続き1行表示のまま（.career-flow-typeの既定どおり）。 */
+.career-flow-type--mix {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.career-flow-type--mix .type-name-sep {
+  font-size: 0.85rem;
+}
+
+.career-flow-box--current .career-flow-type {
+  color: var(--blue-text);
+}
+
+.career-flow-box--future .career-flow-type {
+  color: var(--pink-title);
+}
+
+.career-flow-arrow {
+  color: var(--pink-main);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* 最初の一歩 */
+.result-lead-text {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+}
+
+/* 2026-12-06のご指示により、未来タイプが1位同点の場合は特典・チャレンジを複数並べる。
+   1件のみのときは余白が重複しないよう、gap運用にして個々のmargin-bottomと競合させない。 */
+#result-firststep-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gift-card {
+  background: linear-gradient(135deg, var(--bg-pink-pale), var(--blue-pale));
+  border: 2px solid var(--pink-main);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.gift-label {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--pink-title);
+  letter-spacing: 0.04em;
+}
+
+.gift-name {
+  display: inline-block;
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--pink-title);
+  white-space: pre-line;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.gift-name::after {
+  content: " ↗";
+}
+
+.gift-name.is-disabled {
+  color: var(--text-base);
+  opacity: 0.55;
+  text-decoration: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.gift-name.is-disabled::after {
+  content: "（URL確認中）";
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.career-type-entry {
+  margin-bottom: 14px;
+}
+
+.career-type-entry:last-child {
+  margin-bottom: 0;
+}
+
+.career-type-illustration {
+  margin: 0 0 10px;
+  line-height: 0;
+}
+
+.career-type-illustration img {
+  width: 100%;
+  height: auto; /* 元の画像の縦横比をそのまま維持する（引き伸ばし・トリミングなし） */
+  border-radius: var(--radius-md);
+}
+
+.career-entry-heading {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--pink-title);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.career-second-possibility {
+  margin: 14px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-base);
+  background-color: var(--blue-pale);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+}
+
+.challenge-heading {
+  font-weight: 700;
+  color: var(--blue-text);
+  margin: 0 0 8px;
+}
+
+.challenge-note {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* 最後のメッセージ（手紙風） */
+.letter-card {
+  background-color: var(--white);
+  background-image: linear-gradient(180deg, var(--bg-pink-pale) 0%, var(--white) 18%);
+  text-align: center;
+}
+
+.letter-illustration {
+  max-width: 130px;
+  margin: 0 auto 12px;
+  line-height: 0;
+}
+
+.letter-text {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.letter-text p {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.letter-text p:last-child {
+  margin-bottom: 0;
+}
+
+.btn-retry {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   レスポンシブ（タブレット／パソコン）
+   ========================================================= */
+@media (min-width: 600px) {
+  .page-inner {
+    padding: 40px 32px 64px;
+  }
+
+  .card {
+    padding: 36px 40px;
+  }
+
+  .cover-content {
+    padding: 56px 32px 64px;
+  }
+
+  .result-card-body-with-image {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .result-card-illustration {
+    width: 120px;
+  }
+
+  .work-items {
+    flex-direction: row;
+  }
+
+  .work-item {
+    flex: 1;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .page-inner {
+    max-width: 760px;
+  }
+
+  .cover-content {
+    max-width: 760px;
+  }
+}
